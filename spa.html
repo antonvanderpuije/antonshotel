@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANTON HOTEL</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <header class="top-header">
+            <div class="logo-box">
+                <a href="index.html">
+                    <img src="bildertillweb3/LOGO.webp" alt="Hotel Anton logo">
+                </a>
+            </div>
+
+            <div class="hero-box">
+                <img src="bildertillweb3/HERO.webp" alt="Bergsvy">
+            </div>
+        </header>
+
+        <nav class="nav-menu">
+            <button type="button" class="menu-toggle" aria-label="Öppna meny">
+                ☰
+            </button>
+            <a class="always-show" href="index.html">START</a>
+            <div class="nav-links">
+                <a class="hide-1" href="bokning.html">BOKNING</a>
+                <a class="hide-2" href="restaurang.html">RESTAURANG</a>
+                <a class="hide-3" href="konferens.html">KONFERENS</a>
+                <a class="hide-4" href="spa.html">SPA</a>
+                <a class="hide-5" href="event.html">EVENT</a>
+                <a class="hide-6" href="kontakt.html">KONTAKT</a>
+                <a class="hide-7" href="hitta.html">HITTA TILL OSS</a>
+            </div>
+        </nav>
+
+        <main>
+
+            <section class="restaurant-layout">
+
+                <div class="restaurant-card text-card">
+                    <h1 class="headline">SPA &amp; FITNESS</h1>
+                    <p>
+                        Lorem Ipsum är en standardiserad utfyllnadstext (dummytext) inom tryck- och grafisk design,
+                        använd sedan 1500-talet för att visa layout och typografi utan att fokusera på innehållet.
+                        Det härstammar från Ciceros "de Finibus Bonorum et Malorum" från 45 f.Kr., men är förändrat
+                        till en obegriplig latinsk.
+                    </p>
+                </div>
+
+                <div class="restaurant-card image-card">
+                    <div class="image-grid">
+                        <div class="bildbox">
+                            <img src="bildertillweb3/SPA.webp" alt="Spa">
+                        </div>
+
+                        <div class="bildbox">
+                            <img src="bildertillweb3/SPA1.webp" alt="Spa">
+                        </div>
+
+                        <div class="bildbox">
+                            <img src="bildertillweb3/HOTELLRUM1.webp" alt="Hotellrum">
+                        </div>
+
+                        <div class="bildbox">
+                            <img src="bildertillweb3/HOTELLRUM2.webp" alt="Hotellrum">
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="carousel-section">
+                <button type="button" class="prev" onclick="moveSlide(-1)">&#10094;</button>
+
+                <div class="carousel-window">
+                    <div class="carousel-track">
+                        <div class="slide">
+                            <img src="bildertillweb3/BRÖLLOP2.webp" alt="Bröllop">
+                        </div>
+                        <div class="slide">
+                            <img src="bildertillweb3/EVENT.webp" alt="Event">
+                        </div>
+                        <div class="slide">
+                            <img src="bildertillweb3/GYM1.webp" alt="Gym">
+                        </div>
+                        <div class="slide">
+                            <img src="bildertillweb3/KONFERENS.webp" alt="Konferens">
+                        </div>
+                        <div class="slide">
+                            <img src="bildertillweb3/HOTELLRUM2.webp" alt="Hotellrum">
+                        </div>
+                        <div class="slide">
+                            <img src="bildertillweb3/DRINK2.webp" alt="Drink">
+                        </div>
+                        <div class="slide">
+                            <img src="bildertillweb3/MAT1.webp" alt="Mat">
+                        </div>
+                        <div class="slide">
+                            <img src="bildertillweb3/MAT4.webp" alt="Mat">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="next" onclick="moveSlide(1)">&#10095;</button>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <div class="footer-row">
+
+                <p class="footer-text left">
+                    Välkommen till Hotel Anton
+                </p>
+
+                <nav class="footer-menu">
+                    <a href="kontakt.html">KONTAKT</a>
+                    <a href="omoss.html">OM OSS</a>
+                    <a href="samarbetspartners.html">SAMARBETSPARTNERS</a>
+                    <a href="blimedlem.html">BLI MEDLEM</a>
+                </nav>
+
+                <p class="footer-text right">
+                    © 2026 Hotel Anton
+                </p>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll(".slide");
+        let currentIndex = 0;
+
+        function updateCarousel() {
+            slides.forEach(slide => {
+                slide.className = "slide";
+            });
+
+            const total = slides.length;
+
+            slides[currentIndex].classList.add("center");
+            slides[(currentIndex - 1 + total) % total].classList.add("left-1");
+            slides[(currentIndex - 2 + total) % total].classList.add("left-2");
+            slides[(currentIndex - 3 + total) % total].classList.add("left-3");
+
+            slides[(currentIndex + 1) % total].classList.add("right-1");
+            slides[(currentIndex + 2) % total].classList.add("right-2");
+            slides[(currentIndex + 3) % total].classList.add("right-3");
+        }
+
+        function moveSlide(direction) {
+            currentIndex = (currentIndex + direction + slides.length) % slides.length;
+            updateCarousel();
+        }
+
+        updateCarousel();
+    </script>
+
+    <script>
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navMenu = document.querySelector(".nav-menu");
+
+        menuToggle.addEventListener("click", function () {
+            navMenu.classList.toggle("show");
+        });
+    </script>
+</body>
+
+</html>
